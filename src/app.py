@@ -1,4 +1,5 @@
 from flask import Response, redirect, render_template, request, jsonify, flash, abort
+import requests
 from config import app, test_env
 from db_helper import reset_db, init_db_if_needed
 from repositories import bib, citations
@@ -125,6 +126,32 @@ def edit_citation(citation_id):
     return render_template(
         "edit_citation.html",
         citation=citation,)
+        
+@app.route("/doi")
+def doi():
+    return render_template("doi.html")
+
+@app.route("/check_doi", methods=["POST"])
+def check_doi():
+    doi = request.form.get("doi", "").strip()
+    if not doi:
+        return jsonify({"error": "DOI is required"}), 400
+    try:
+        response = requests.get(f"https://doi.org/{doi}", headers={"Accept": "application/x-bibtex"})
+        if response.status_code == 200:
+            bibtex_entry = response.text
+            return render_template("doi_result.html", bibtex_entry=bibtex_entry)
+        else:
+            flash("DOI not found or error occurred.")
+            return redirect("/doi")
+    except requests.RequestException as e:
+        flash(f"Error fetching DOI: {e}")
+        return redirect("/doi")
+    # Fallback
+    if not response.ok:
+        flash("DOI not found or error occurred.")
+        return redirect("/doi")
+    return jsonify({"bibtex_entry": response.text})
 
 # testausta varten oleva reitti
 if test_env:

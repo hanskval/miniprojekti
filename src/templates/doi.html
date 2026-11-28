@@ -1,0 +1,25 @@
+{% extends "layout.html" %} {% block title %} Citation {% endblock %} {% block
+body %}
+
+
+<h2>Find citation with DOI</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form action="/check_doi" method="post">
+  <p>
+    <label for="doi">DOI:</label>
+    <input type="text" name="doi" id="doi" required>
+    <button type="submit">Search</button>
+  </p>
+</form>
+
+<p>{{ bibtex_entry if bibtex_entry is defined else "" }}</p>
