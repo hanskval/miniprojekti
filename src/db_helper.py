@@ -18,6 +18,16 @@ def citation_columns():
     rows = db.session.execute(text("PRAGMA table_info(citations)")).fetchall()
     return {row[1] for row in rows}
 
+def miscellaneous():
+    total = text('SELECT COUNT(*) AS t FROM citations;')
+    types = text('SELECT type, COUNT(*) AS t FROM citations GROUP BY type ORDER BY type;')
+    early = text('SELECT id, type, title, year, author FROM citations ORDER BY id DESC LIMIT 5;')
+
+    total_result = db.session.execute(total)
+    types_result = db.session.execute(types)
+    early_result = db.session.execute(early)
+
+    return total_result.fetchall(), types_result.fetchall(), early_result.fetchall()
 
 def migrate_citations():
     old_columns = citation_columns()

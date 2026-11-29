@@ -1,7 +1,7 @@
 from flask import Response, redirect, render_template, request, jsonify, flash, abort
-import requests
+import requests, bibtexparser
 from config import app, test_env
-from db_helper import reset_db, init_db_if_needed
+from db_helper import reset_db, init_db_if_needed, miscellaneous
 from repositories import bib, citations
 
 
@@ -10,10 +10,12 @@ with app.app_context():
 
 @app.route("/")
 def index():
+    total, types, early = miscellaneous()
     return render_template(
         "index.html",
-        citations=citations.get_citations(),
-        columns=["title", "author", "year", "type"],
+        total=total,
+        types=types,
+        early=early,
     )
 
 @app.route("/make_bibtex")
@@ -127,31 +129,51 @@ def edit_citation(citation_id):
         "edit_citation.html",
         citation=citation,)
         
-@app.route("/doi")
+@app.route("/doi", methods=["GET", "POST"])
 def doi():
-    return render_template("doi.html")
+    downloading = (
+        request.method == "GET"
+        and request.args.get("download") == "bibtex"
+    )
 
-@app.route("/check_doi", methods=["POST"])
-def check_doi():
-    doi = request.form.get("doi", "").strip()
+    if request.method == "GET" and not downloading:
+        return render_template("doi.html")
+
+    doi = (
+        request.args.get("doi") if downloading
+        else request.form.get("doi")
+    ) or ""
+    doi = doi.strip()
+
     if not doi:
-        return jsonify({"error": "DOI is required"}), 400
+        flash("DOI is required.")
+        return redirect("/doi")
+
     try:
-        response = requests.get(f"https://doi.org/{doi}", headers={"Accept": "application/x-bibtex"})
-        if response.status_code == 200:
-            bibtex_entry = response.text
-            return render_template("doi_result.html", bibtex_entry=bibtex_entry)
-        else:
-            flash("DOI not found or error occurred.")
-            return redirect("/doi")
-    except requests.RequestException as e:
-        flash(f"Error fetching DOI: {e}")
+        response = requests.get(
+            f"https://doi.org/{doi}",
+            headers={"Accept": "application/x-bibtex"},
+            timeout=10,
+        )
+    except requests.RequestException:
+        app.logger.exception("DOI lookup failed")
+        flash("Could not contact the DOI service.")
         return redirect("/doi")
-    # Fallback
-    if not response.ok:
-        flash("DOI not found or error occurred.")
+
+    content_type = response.headers.get("Content-Type", "").lower()
+    is_bibtex = "bibtex" in content_type or "bibliography" in content_type
+    if response.status_code != 200 or not is_bibtex:
+        flash("BibTeX metadata is not available for this DOI.")
         return redirect("/doi")
-    return jsonify({"bibtex_entry": response.text})
+
+    if downloading:
+        return Response(
+            response.content,
+            mimetype="application/x-bibtex",
+            headers={"Content-Disposition": 'attachment; filename="citation.bib"'},
+        )
+
+    return render_template("doi.html", doi=doi, bibtex_entry=response.text)
 
 # testausta varten oleva reitti
 if test_env:

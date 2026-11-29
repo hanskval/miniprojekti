@@ -14,7 +14,7 @@ body %}
   {% endif %}
 {% endwith %}
 
-<form action="/check_doi" method="post">
+<form action="/doi" method="post">
   <p>
     <label for="doi">DOI:</label>
     <input type="text" name="doi" id="doi" required>
@@ -22,4 +22,12 @@ body %}
   </p>
 </form>
 
-<p>{{ bibtex_entry if bibtex_entry is defined else "" }}</p>
+{% if bibtex_entry is defined %}
+  <h3>BibTeX</h3>
+  <p><a href="{{ url_for('doi', download='bibtex', doi=doi) }}">Download entry</a></p>
+  
+{% endif %}
+
+
+
+{% endblock %}

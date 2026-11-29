@@ -40,27 +40,5 @@ body %}
     {% endfor %}
 </table>
 
-<p>
-  <div id="new_citation_button">
-    <a href="/new_citation">Create new citation</a>
-  </div>
-</p>
 
-<p>
-  <div id="download_all_citations_button">
-    <a href="{{ url_for('make_bibtex') }}">Download all citations</a>
-  </div>
-</p>
-
-<p>
-  <div id="home_button">
-    <a href="/">Return home</a>
-  </div>
-</p>
-
-<p>
-  <div id="reset_button">
-    <a href="/reset_db">Reset database</a>
-  </div>
-</p>
 {% endblock %}

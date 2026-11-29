@@ -13,24 +13,28 @@ body %}
   {% endfor %}
 </ul>
 
-<p>
-  {{ test }}
-</p>
-<p>
-  <div>
-    <a href="/new_citation">Create new citation</a>
-  </div>
+<h3>Data</h3>
+
+<p><b>Total citations</b>: {{ total[0][0] }} </p>
+<p><b>Citations by type</b>:<br/>
+{% for entry in types %}
+  {{ entry[1] }} {{ entry[0]}}{% if entry[1] > 1 %}s{% endif %}<br/>
+{% endfor %}
 </p>
 
-<p>
-  <div>
-    <a href="/citation_list">Citation list </a>
-  </div>
-</p>
-
-<p>
-  <div>
-    <a href="{{ url_for('make_bibtex') }}">Download all citations</a>
-  </div>
-</p>
+<h3>Latest citations</h3>
+  <table id="latest">
+    <tr>
+      <th>Type</th>
+      <th>Author</th>
+      <th>Title</th>
+    </tr>
+    {% for citation in early %}
+    <tr>
+      <th>{{ citation.type|capitalize }}</th>
+      <th>{{ citation.author }}</th>
+      <th>{{ citation.title }} </th>
+    </tr>
+    {% endfor %}
+  </table>
 {% endblock %}

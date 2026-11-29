@@ -13,6 +13,13 @@
     />
   </head>
   <body>
-    {% block body %}{% endblock %}
+    <nav class="topbar" aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="/citation_list">Citations</a>
+    <a href="/new_citation">New citation</a>
+    <a href="/doi">Find by DOI</a>
+    <a href="{{ url_for('make_bibtex') }}">Download all BibTeX</a>
+  </nav>
+  <main>{% block body %}{% endblock %}</main>
   </body>
 </html>
