@@ -355,6 +355,254 @@ Create a new citation
 </details>
 
 <details name="citation-form">
+  <summary>Booklet citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="booklet">
+    <p>
+      <label for="booklet-title">Title:</label>
+      <input type="text" name="title" id="booklet-title" required>
+    </p>
+    <p>
+      <label for="booklet-author">Author:</label>
+      <input type="text" name="author" id="booklet-author" required>
+    </p>
+    <p>
+      <label for="booklet-year">Year:</label>
+      <input type="number" name="year" id="booklet-year" required>
+    </p>
+    <p>
+      <label for="booklet-address">Address (optional):</label>
+      <input type="text" name="address" id="booklet-address">
+    </p>
+    <p>
+      <label for="booklet-month">Month (optional):</label>
+      <input type="text" name="month" id="booklet-month">
+    </p>
+    <p>
+      <label for="booklet-note">Note (optional):</label>
+      <input type="text" name="note" id="booklet-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
+  <summary>Conference citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="conference">
+    <p>
+      <label for="conference-title">Title:</label>
+      <input type="text" name="title" id="conference-title" required>
+    </p>
+    <p>
+      <label for="conference-author">Author:</label>
+      <input type="text" name="author" id="conference-author" required>
+    </p>
+    <p>
+      <label for="conference-year">Year:</label>
+      <input type="number" name="year" id="conference-year" required>
+    </p>
+    <p>
+      <label for="conference-booktitle">Book title:</label>
+      <input type="text" name="booktitle" id="conference-booktitle" required>
+    </p>
+    <p>
+      <label for="conference-editor">Editor (optional):</label>
+      <input type="text" name="editor" id="conference-editor">
+    </p>
+    <p>
+      <label for="conference-volume">Volume (optional):</label>
+      <input type="text" name="volume" id="conference-volume">
+    </p>
+    <p>
+      <label for="conference-issue">Number (optional):</label>
+      <input type="text" name="issue" id="conference-issue">
+    </p>
+    <p>
+      <label for="conference-series">Series (optional):</label>
+      <input type="text" name="series" id="conference-series">
+    </p>
+    <p>
+      <label for="conference-pages">Pages (optional):</label>
+      <input type="text" name="pages" id="conference-pages">
+    </p>
+    <p>
+      <label for="conference-address">Address (optional):</label>
+      <input type="text" name="address" id="conference-address">
+    </p>
+    <p>
+      <label for="conference-organization">Organization (optional):</label>
+      <input type="text" name="organization" id="conference-organization">
+    </p>
+    <p>
+      <label for="conference-publisher">Publisher (optional):</label>
+      <input type="text" name="publisher" id="conference-publisher">
+    </p>
+    <p>
+      <label for="conference-month">Month (optional):</label>
+      <input type="text" name="month" id="conference-month">
+    </p>
+    <p>
+      <label for="conference-note">Note (optional):</label>
+      <input type="text" name="note" id="conference-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
+  <summary>Inbook citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="inbook">
+    <p>
+      <label for="inbook-title">Title:</label>
+      <input type="text" name="title" id="inbook-title" required>
+    </p>
+    <p>
+      <label for="inbook-author">Author:</label>
+      <input type="text" name="author" id="inbook-author" required>
+    </p>
+    <p>
+      <label for="inbook-year">Year:</label>
+      <input type="number" name="year" id="inbook-year" required>
+    </p>
+    <p>
+      <label for="inbook-publisher">Publisher:</label>
+      <input type="text" name="publisher" id="inbook-publisher" required>
+    </p>
+    <p>
+      <label for="inbook-pages">Pages:</label>
+      <input type="text" name="pages" id="inbook-pages" required>
+    </p>
+    <p>
+      <label for="inbook-editor">Editor (optional):</label>
+      <input type="text" name="editor" id="inbook-editor">
+    </p>
+    <p>
+      <label for="inbook-volume">Volume (optional):</label>
+      <input type="text" name="volume" id="inbook-volume">
+    </p>
+    <p>
+      <label for="inbook-issue">Number (optional):</label>
+      <input type="text" name="issue" id="inbook-issue">
+    </p>
+    <p>
+      <label for="inbook-series">Series (optional):</label>
+      <input type="text" name="series" id="inbook-series">
+    </p>
+    <p>
+      <label for="inbook-address">Address (optional):</label>
+      <input type="text" name="address" id="inbook-address">
+    </p>
+    <p>
+      <label for="inbook-month">Month (optional):</label>
+      <input type="text" name="month" id="inbook-month">
+    </p>
+    <p>
+      <label for="inbook-note">Note (optional):</label>
+      <input type="text" name="note" id="inbook-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
+  <summary>Incollection citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="incollection">
+    <p>
+      <label for="incollection-title">Title:</label>
+      <input type="text" name="title" id="incollection-title" required>
+    </p>
+    <p>
+      <label for="incollection-author">Author:</label>
+      <input type="text" name="author" id="incollection-author" required>
+    </p>
+    <p>
+      <label for="incollection-year">Year:</label>
+      <input type="number" name="year" id="incollection-year" required>
+    </p>
+    <p>
+      <label for="incollection-booktitle">Book title:</label>
+      <input type="text" name="booktitle" id="incollection-booktitle" required>
+    </p>
+    <p>
+      <label for="incollection-publisher">Publisher:</label>
+      <input type="text" name="publisher" id="incollection-publisher" required>
+    </p>
+    <p>
+      <label for="incollection-editor">Editor (optional):</label>
+      <input type="text" name="editor" id="incollection-editor">
+    </p>
+    <p>
+      <label for="incollection-volume">Volume (optional):</label>
+      <input type="text" name="volume" id="incollection-volume">
+    </p>
+    <p>
+      <label for="incollection-issue">Number (optional):</label>
+      <input type="text" name="issue" id="incollection-issue">
+    </p>
+    <p>
+      <label for="incollection-series">Series (optional):</label>
+      <input type="text" name="series" id="incollection-series">
+    </p>
+    <p>
+      <label for="incollection-pages">Pages (optional):</label>
+      <input type="text" name="pages" id="incollection-pages">
+    </p>
+    <p>
+      <label for="incollection-address">Address (optional):</label>
+      <input type="text" name="address" id="incollection-address">
+    </p>
+    <p>
+      <label for="incollection-month">Month (optional):</label>
+      <input type="text" name="month" id="incollection-month">
+    </p>
+    <p>
+      <label for="incollection-note">Note (optional):</label>
+      <input type="text" name="note" id="incollection-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
+  <summary>Manual citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="manual">
+    <p>
+      <label for="manual-title">Title:</label>
+      <input type="text" name="title" id="manual-title" required>
+    </p>
+    <p>
+      <label for="manual-author">Author:</label>
+      <input type="text" name="author" id="manual-author" required>
+    </p>
+    <p>
+      <label for="manual-year">Year:</label>
+      <input type="number" name="year" id="manual-year" required>
+    </p>
+    <p>
+      <label for="manual-organization">Organization (optional):</label>
+      <input type="text" name="organization" id="manual-organization">
+    </p>
+    <p>
+      <label for="manual-address">Address (optional):</label>
+      <input type="text" name="address" id="manual-address">
+    </p>
+    <p>
+      <label for="manual-month">Month (optional):</label>
+      <input type="text" name="month" id="manual-month">
+    </p>
+    <p>
+      <label for="manual-note">Note (optional):</label>
+      <input type="text" name="note" id="manual-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
   <summary>Miscellaneous citation</summary>
   <form action="/create_citation" method="post">
     <input type="hidden" name="type" value="misc">

@@ -32,6 +32,16 @@ body %}
        {% if citation_type == "techreport" %}aria-current="page"{% endif %}>Technical reports</a>
     <a href="{{ url_for('citation_list', type='unpublished') }}"
        {% if citation_type == "unpublished" %}aria-current="page"{% endif %}>Unpublished</a>
+    <a href="{{ url_for('citation_list', type='booklet') }}"
+       {% if citation_type == "booklet" %}aria-current="page"{% endif %}>Booklet</a>
+    <a href="{{ url_for('citation_list', type='conference') }}"
+       {% if citation_type == "conference" %}aria-current="page"{% endif %}>Conference</a>
+    <a href="{{ url_for('citation_list', type='inbook') }}"
+       {% if citation_type == "inbook" %}aria-current="page"{% endif %}>Inbook</a>
+    <a href="{{ url_for('citation_list', type='incollection') }}"
+       {% if citation_type == "incollection" %}aria-current="page"{% endif %}>Incollection</a>
+    <a href="{{ url_for('citation_list', type='manual') }}"
+       {% if citation_type == "manual" %}aria-current="page"{% endif %}>Manual</a>
     <a href="{{ url_for('citation_list', type='misc') }}"
        {% if citation_type == "misc" %}aria-current="page"{% endif %}>Miscellaneous</a>
 </nav>

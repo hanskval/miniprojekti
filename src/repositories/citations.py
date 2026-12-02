@@ -9,6 +9,11 @@ CITATION_FIELDS = {
     "book": ("publisher",),
     "article": ("journal", "volume", "issue", "pages"),
     "inproceedings": ("booktitle",),
+    "conference": ("booktitle",),
+    "booklet": (),
+    "inbook": ("publisher", "pages"),
+    "incollection": ("booktitle", "publisher"),
+    "manual": (),
     "proceedings": (),
     "mastersthesis": ("school",),
     "phdthesis": ("school",),
@@ -24,6 +29,12 @@ MISC_OPTIONAL_FIELDS = (
 INPROCEEDINGS_OPTIONAL_FIELDS = (
     "editor", "volume", "issue", "series", "pages", "address",
     "organization", "publisher",
+)
+INBOOK_OPTIONAL_FIELDS = (
+    "editor", "volume", "issue", "series", "address",
+)
+INCOLLECTION_OPTIONAL_FIELDS = (
+    "editor", "volume", "issue", "series", "pages", "address",
 )
 PROCEEDINGS_OPTIONAL_FIELDS = (
     "editor", "volume", "issue", "series", "address",
@@ -53,11 +64,12 @@ def create_citation(data):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
+            "booklet, conference, inbook, incollection, manual, "
             "mastersthesis, phdthesis, techreport, unpublished or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
-    if citation_type == "inproceedings":
+    if citation_type in ("inproceedings", "conference"):
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type == "proceedings":
         optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
@@ -65,6 +77,14 @@ def create_citation(data):
         optional_fields = ("address", *OPTIONAL_FIELDS)
     elif citation_type == "techreport":
         optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
+    elif citation_type == "booklet":
+        optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "inbook":
+        optional_fields = (*INBOOK_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "incollection":
+        optional_fields = (*INCOLLECTION_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "manual":
+        optional_fields = ("organization", "address", *OPTIONAL_FIELDS)
     elif citation_type == "unpublished":
         optional_fields = ("month",)
     elif citation_type == "misc":
@@ -137,6 +157,7 @@ def get_citations_by_type(citation_type):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
+            "booklet, conference, inbook, incollection, manual, "
             "mastersthesis, phdthesis, techreport, unpublished or misc."
         )
     return _select_citations("type = :type", {"type": citation_type})
@@ -161,11 +182,12 @@ def update_citation(citation_id, data):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
+            "booklet, conference, inbook, incollection, manual, "
             "mastersthesis, phdthesis, techreport, unpublished or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
-    if citation_type == "inproceedings":
+    if citation_type in ("inproceedings", "conference"):
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type == "proceedings":
         optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
@@ -173,6 +195,14 @@ def update_citation(citation_id, data):
         optional_fields = ("address", *OPTIONAL_FIELDS)
     elif citation_type == "techreport":
         optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
+    elif citation_type == "booklet":
+        optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "inbook":
+        optional_fields = (*INBOOK_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "incollection":
+        optional_fields = (*INCOLLECTION_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "manual":
+        optional_fields = ("organization", "address", *OPTIONAL_FIELDS)
     elif citation_type == "unpublished":
         optional_fields = ("month",)
     elif citation_type == "misc":
