@@ -9,6 +9,7 @@ CITATION_FIELDS = {
     "book": ("publisher",),
     "article": ("journal", "volume", "issue", "pages"),
     "inproceedings": ("booktitle",),
+    "proceedings": (),
     "mastersthesis": ("school",),
     "phdthesis": ("school",),
     "misc": (),
@@ -20,6 +21,10 @@ MISC_OPTIONAL_FIELDS = (
 )
 INPROCEEDINGS_OPTIONAL_FIELDS = (
     "editor", "volume", "issue", "series", "pages", "address",
+    "organization", "publisher",
+)
+PROCEEDINGS_OPTIONAL_FIELDS = (
+    "editor", "volume", "issue", "series", "address",
     "organization", "publisher",
 )
 
@@ -45,13 +50,15 @@ def create_citation(data):
     citation_type = str(data.get("type", "")).strip().lower()
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
-            "Citation type must be book, article, inproceedings, "
+            "Citation type must be book, article, inproceedings, proceedings, "
             "mastersthesis, phdthesis or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
     if citation_type == "inproceedings":
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "proceedings":
+        optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type in ("mastersthesis", "phdthesis"):
         optional_fields = ("address", *OPTIONAL_FIELDS)
     elif citation_type == "misc":
@@ -123,7 +130,7 @@ def get_citations():
 def get_citations_by_type(citation_type):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
-            "Citation type must be book, article, inproceedings, "
+            "Citation type must be book, article, inproceedings, proceedings, "
             "mastersthesis, phdthesis or misc."
         )
     return _select_citations("type = :type", {"type": citation_type})
@@ -147,13 +154,15 @@ def update_citation(citation_id, data):
     citation_type = str(data.get("type", "")).strip().lower()
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
-            "Citation type must be book, article, inproceedings, "
+            "Citation type must be book, article, inproceedings, proceedings, "
             "mastersthesis, phdthesis or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
     if citation_type == "inproceedings":
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "proceedings":
+        optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type in ("mastersthesis", "phdthesis"):
         optional_fields = ("address", *OPTIONAL_FIELDS)
     elif citation_type == "misc":

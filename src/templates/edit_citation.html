@@ -193,6 +193,76 @@ Edit citation
 </details>
 {% endif %}
 
+{% if citation.type == "proceedings" %}
+<details name="citation-form" open>
+  <summary>Proceedings citation</summary>
+  <form action="/edit_citation/{{ citation.id }}" method="post">
+    <input type="hidden" name="type" value="proceedings">
+    <p>
+      <label for="proceedings-title">Title:</label>
+      <input type="text" name="title" id="proceedings-title"
+      value="{{ citation.title }}" required>
+    </p>
+    <p>
+      <label for="proceedings-author">Author:</label>
+      <input type="text" name="author" id="proceedings-author"
+      value="{{ citation.author }}" required>
+    </p>
+    <p>
+      <label for="proceedings-year">Year:</label>
+      <input type="number" name="year" id="proceedings-year"
+      value="{{ citation.year }}" required>
+    </p>
+    <p>
+      <label for="proceedings-editor">Editor (optional):</label>
+      <input type="text" name="editor" id="proceedings-editor"
+      value="{{ citation.editor or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-volume">Volume (optional):</label>
+      <input type="text" name="volume" id="proceedings-volume"
+      value="{{ citation.volume or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-issue">Number (optional):</label>
+      <input type="text" name="issue" id="proceedings-issue"
+      value="{{ citation.issue or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-series">Series (optional):</label>
+      <input type="text" name="series" id="proceedings-series"
+      value="{{ citation.series or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-address">Address (optional):</label>
+      <input type="text" name="address" id="proceedings-address"
+      value="{{ citation.address or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-organization">Organization (optional):</label>
+      <input type="text" name="organization" id="proceedings-organization"
+      value="{{ citation.organization or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-publisher">Publisher (optional):</label>
+      <input type="text" name="publisher" id="proceedings-publisher"
+      value="{{ citation.publisher or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-month">Month (optional):</label>
+      <input type="text" name="month" id="proceedings-month"
+      value="{{ citation.month or "" }}">
+    </p>
+    <p>
+      <label for="proceedings-note">Note (optional):</label>
+      <input type="text" name="note" id="proceedings-note"
+      value="{{ citation.note or "" }}">
+    </p>
+    <button type="submit">Update</button>
+  </form>
+</details>
+{% endif %}
+
 {% if citation.type == "mastersthesis" %}
 <details name="citation-form" open>
   <summary>Master's thesis citation</summary>

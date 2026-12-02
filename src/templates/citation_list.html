@@ -22,6 +22,8 @@ body %}
        {% if citation_type == "article" %}aria-current="page"{% endif %}>Articles</a>
     <a href="{{ url_for('citation_list', type='inproceedings') }}"
        {% if citation_type == "inproceedings" %}aria-current="page"{% endif %}>Inproceedings</a>
+    <a href="{{ url_for('citation_list', type='proceedings') }}"
+       {% if citation_type == "proceedings" %}aria-current="page"{% endif %}>Proceedings</a>
     <a href="{{ url_for('citation_list', type='mastersthesis') }}"
        {% if citation_type == "mastersthesis" %}aria-current="page"{% endif %}>Master's theses</a>
     <a href="{{ url_for('citation_list', type='phdthesis') }}"
