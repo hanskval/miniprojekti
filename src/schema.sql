@@ -16,5 +16,6 @@ CREATE TABLE citations (
   series TEXT,
   address TEXT,
   organization TEXT,
-  school TEXT
+  school TEXT,
+  institution TEXT
 );

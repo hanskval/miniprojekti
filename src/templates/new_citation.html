@@ -287,6 +287,46 @@ Create a new citation
 </details>
 
 <details name="citation-form">
+  <summary>Technical report citation</summary>
+  <form action="/create_citation" method="post">
+    <input type="hidden" name="type" value="techreport">
+    <p>
+      <label for="techreport-title">Title:</label>
+      <input type="text" name="title" id="techreport-title" required>
+    </p>
+    <p>
+      <label for="techreport-author">Author:</label>
+      <input type="text" name="author" id="techreport-author" required>
+    </p>
+    <p>
+      <label for="techreport-year">Year:</label>
+      <input type="number" name="year" id="techreport-year" required>
+    </p>
+    <p>
+      <label for="techreport-institution">Institution:</label>
+      <input type="text" name="institution" id="techreport-institution" required>
+    </p>
+    <p>
+      <label for="techreport-issue">Number (optional):</label>
+      <input type="text" name="issue" id="techreport-issue">
+    </p>
+    <p>
+      <label for="techreport-address">Address (optional):</label>
+      <input type="text" name="address" id="techreport-address">
+    </p>
+    <p>
+      <label for="techreport-month">Month (optional):</label>
+      <input type="text" name="month" id="techreport-month">
+    </p>
+    <p>
+      <label for="techreport-note">Note (optional):</label>
+      <input type="text" name="note" id="techreport-note">
+    </p>
+    <button type="submit">Create</button>
+  </form>
+</details>
+
+<details name="citation-form">
   <summary>Miscellaneous citation</summary>
   <form action="/create_citation" method="post">
     <input type="hidden" name="type" value="misc">

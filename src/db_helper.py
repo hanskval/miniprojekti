@@ -9,7 +9,8 @@ def init_db_if_needed():
         setup_db()
     elif not {
         "journal", "volume", "issue", "pages", "month", "note",
-        "booktitle", "editor", "series", "address", "organization", "school"
+        "booktitle", "editor", "series", "address", "organization", "school",
+        "institution"
     }.issubset(citation_columns()):
         migrate_citations()
 
@@ -44,7 +45,7 @@ def migrate_citations():
         selected_columns.append("NULL AS issue")
     for name in (
         "pages", "month", "note", "booktitle", "editor", "series",
-        "address", "organization", "school"
+        "address", "organization", "school", "institution"
     ):
         selected_columns.append(
             f'"{name}"' if name in old_columns else f"NULL AS {name}"
@@ -62,7 +63,7 @@ def migrate_citations():
         text(
             "INSERT INTO citations_new "
             "(id, type, title, author, year, publisher, journal, volume, issue, "
-            "pages, month, note, booktitle, editor, series, address, organization, school) "
+            "pages, month, note, booktitle, editor, series, address, organization, school, institution) "
             "SELECT " + ", ".join(selected_columns) + " FROM citations"
         )
     )

@@ -57,6 +57,8 @@ def citation_list():
         columns.append("booktitle")
     if "mastersthesis" in display_types or "phdthesis" in display_types:
         columns.append("school")
+    if "techreport" in display_types:
+        columns.append("institution")
     for optional_field in (
         "editor", "volume", "issue", "series", "pages", "address",
         "organization", "month", "note"

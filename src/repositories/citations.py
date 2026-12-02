@@ -12,11 +12,12 @@ CITATION_FIELDS = {
     "proceedings": (),
     "mastersthesis": ("school",),
     "phdthesis": ("school",),
+    "techreport": ("institution",),
     "misc": (),
 }
 MISC_OPTIONAL_FIELDS = (
     "publisher", "journal", "volume", "issue", "pages", "booktitle",
-    "editor", "series", "address", "organization", "school",
+    "editor", "series", "address", "organization", "school", "institution",
     *OPTIONAL_FIELDS,
 )
 INPROCEEDINGS_OPTIONAL_FIELDS = (
@@ -51,7 +52,7 @@ def create_citation(data):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
-            "mastersthesis, phdthesis or misc."
+            "mastersthesis, phdthesis, techreport or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
@@ -61,6 +62,8 @@ def create_citation(data):
         optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type in ("mastersthesis", "phdthesis"):
         optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "techreport":
+        optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
     elif citation_type == "misc":
         optional_fields = MISC_OPTIONAL_FIELDS
     fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
@@ -131,7 +134,7 @@ def get_citations_by_type(citation_type):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
-            "mastersthesis, phdthesis or misc."
+            "mastersthesis, phdthesis, techreport or misc."
         )
     return _select_citations("type = :type", {"type": citation_type})
 
@@ -155,7 +158,7 @@ def update_citation(citation_id, data):
     if citation_type not in CITATION_FIELDS:
         raise ValueError(
             "Citation type must be book, article, inproceedings, proceedings, "
-            "mastersthesis, phdthesis or misc."
+            "mastersthesis, phdthesis, techreport or misc."
         )
 
     optional_fields = OPTIONAL_FIELDS
@@ -165,6 +168,8 @@ def update_citation(citation_id, data):
         optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type in ("mastersthesis", "phdthesis"):
         optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "techreport":
+        optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
     elif citation_type == "misc":
         optional_fields = MISC_OPTIONAL_FIELDS
     fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
