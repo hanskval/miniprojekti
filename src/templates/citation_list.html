@@ -30,6 +30,8 @@ body %}
        {% if citation_type == "phdthesis" %}aria-current="page"{% endif %}>PhD theses</a>
     <a href="{{ url_for('citation_list', type='techreport') }}"
        {% if citation_type == "techreport" %}aria-current="page"{% endif %}>Technical reports</a>
+    <a href="{{ url_for('citation_list', type='unpublished') }}"
+       {% if citation_type == "unpublished" %}aria-current="page"{% endif %}>Unpublished</a>
     <a href="{{ url_for('citation_list', type='misc') }}"
        {% if citation_type == "misc" %}aria-current="page"{% endif %}>Miscellaneous</a>
 </nav>
