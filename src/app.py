@@ -128,7 +128,24 @@ def edit_citation(citation_id):
     return render_template(
         "edit_citation.html",
         citation=citation,)
-        
+
+@app.route("/remove_citation/<int:citation_id>", methods=["GET", "POST"])
+def remove_citation(citation_id):
+    citation = citations.get_citation(citation_id)
+
+    if not citation:
+        flash("Citation not found")
+        return redirect("/citation_list")
+
+    if request.method == "GET":
+        return render_template("remove_citation.html", citation=citation)
+
+    if "remove" in request.form:
+        citations.remove_citation(citation_id)
+        flash("Citation removed.")
+
+    return redirect("/citation_list")
+
 @app.route("/doi", methods=["GET", "POST"])
 def doi():
     downloading = (

@@ -166,3 +166,8 @@ def update_citation(citation_id, data):
     except Exception:
         db.session.rollback()
         raise
+
+def remove_citation(citation_id):
+    sql = text("DELETE FROM citations WHERE id = :id")
+    db.session.execute(sql, {"id": citation_id})
+    db.session.commit()

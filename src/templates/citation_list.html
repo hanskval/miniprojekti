@@ -3,6 +3,16 @@ body %}
 
 <h2>Citation list</h2>
 
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+    {% for message in messages %}
+      <li>{{ message }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
 <nav aria-label="Filter citations by type">
     <a href="{{ url_for('citation_list') }}"
        {% if not citation_type %}aria-current="page"{% endif %}>All</a>
@@ -35,6 +45,7 @@ body %}
         {% endfor %}
         <td>
             <a href="{{ url_for('edit_citation', citation_id=c.id) }}">Edit</a>
+            <a href="{{ url_for('remove_citation', citation_id=c.id) }}">Remove</a>
         </td>
     </tr>
     {% endfor %}
