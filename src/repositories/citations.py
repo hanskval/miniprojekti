@@ -10,7 +10,13 @@ CITATION_FIELDS = {
     "article": ("journal", "volume", "issue", "pages"),
     "inproceedings": ("booktitle",),
     "mastersthesis": ("school",),
+    "misc": (),
 }
+MISC_OPTIONAL_FIELDS = (
+    "publisher", "journal", "volume", "issue", "pages", "booktitle",
+    "editor", "series", "address", "organization", "school",
+    *OPTIONAL_FIELDS,
+)
 INPROCEEDINGS_OPTIONAL_FIELDS = (
     "editor", "volume", "issue", "series", "pages", "address",
     "organization", "publisher",
@@ -37,13 +43,18 @@ def get_column_names():
 def create_citation(data):
     citation_type = str(data.get("type", "")).strip().lower()
     if citation_type not in CITATION_FIELDS:
-        raise ValueError("Citation type must be book, article, inproceedings or mastersthesis.")
+        raise ValueError(
+            "Citation type must be book, article, inproceedings, "
+            "mastersthesis or misc."
+        )
 
     optional_fields = OPTIONAL_FIELDS
     if citation_type == "inproceedings":
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type == "mastersthesis":
         optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "misc":
+        optional_fields = MISC_OPTIONAL_FIELDS
     fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
     unexpected_fields = {
         name for name, value in data.items()
@@ -110,7 +121,10 @@ def get_citations():
 
 def get_citations_by_type(citation_type):
     if citation_type not in CITATION_FIELDS:
-        raise ValueError("Citation type must be book, article, inproceedings or mastersthesis.")
+        raise ValueError(
+            "Citation type must be book, article, inproceedings, "
+            "mastersthesis or misc."
+        )
     return _select_citations("type = :type", {"type": citation_type})
 
 
@@ -131,13 +145,18 @@ def update_citation(citation_id, data):
 
     citation_type = str(data.get("type", "")).strip().lower()
     if citation_type not in CITATION_FIELDS:
-        raise ValueError("Citation type must be book, article, inproceedings or mastersthesis.")
+        raise ValueError(
+            "Citation type must be book, article, inproceedings, "
+            "mastersthesis or misc."
+        )
 
     optional_fields = OPTIONAL_FIELDS
     if citation_type == "inproceedings":
         optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
     elif citation_type == "mastersthesis":
         optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "misc":
+        optional_fields = MISC_OPTIONAL_FIELDS
     fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
     unexpected_fields = {
         name for name, value in data.items()
