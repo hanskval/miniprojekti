@@ -193,6 +193,51 @@ Edit citation
 </details>
 {% endif %}
 
+{% if citation.type == "mastersthesis" %}
+<details name="citation-form" open>
+  <summary>Master's thesis citation</summary>
+  <form action="/edit_citation/{{ citation.id }}" method="post">
+    <input type="hidden" name="type" value="mastersthesis">
+    <p>
+      <label for="mastersthesis-title">Title:</label>
+      <input type="text" name="title" id="mastersthesis-title"
+      value="{{ citation.title }}" required>
+    </p>
+    <p>
+      <label for="mastersthesis-author">Author:</label>
+      <input type="text" name="author" id="mastersthesis-author"
+      value="{{ citation.author }}" required>
+    </p>
+    <p>
+      <label for="mastersthesis-year">Year:</label>
+      <input type="number" name="year" id="mastersthesis-year"
+      value="{{ citation.year }}" required>
+    </p>
+    <p>
+      <label for="mastersthesis-school">School:</label>
+      <input type="text" name="school" id="mastersthesis-school"
+      value="{{ citation.school }}" required>
+    </p>
+    <p>
+      <label for="mastersthesis-address">Address (optional):</label>
+      <input type="text" name="address" id="mastersthesis-address"
+      value="{{ citation.address or "" }}">
+    </p>
+    <p>
+      <label for="mastersthesis-month">Month (optional):</label>
+      <input type="text" name="month" id="mastersthesis-month"
+      value="{{ citation.month or "" }}">
+    </p>
+    <p>
+      <label for="mastersthesis-note">Note (optional):</label>
+      <input type="text" name="note" id="mastersthesis-note"
+      value="{{ citation.note or "" }}">
+    </p>
+    <button type="submit">Update</button>
+  </form>
+</details>
+{% endif %}
+
 <div>
   <p>
   <a href="{{ url_for('citation_list') }}">Return to citation list</a>
