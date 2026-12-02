@@ -55,7 +55,7 @@ def citation_list():
         columns.extend(("journal", "volume", "issue", "pages"))
     if "inproceedings" in display_types:
         columns.append("booktitle")
-    if "mastersthesis" in display_types:
+    if "mastersthesis" in display_types or "phdthesis" in display_types:
         columns.append("school")
     for optional_field in (
         "editor", "volume", "issue", "series", "pages", "address",
