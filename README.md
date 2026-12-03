@@ -3,6 +3,8 @@
 
 - Backlog: https://github.com/users/hanskval/projects/4
 - Sprint 1: https://github.com/users/hanskval/projects/4/views/2
+- Sprint 2: https://github.com/users/hanskval/projects/4/views/3
+- Sprint 3: https://github.com/users/hanskval/projects/4/views/4
 - CI: https://github.com/hanskval/miniprojekti/actions
 - Testikattavuus: https://app.codecov.io/gh/hanskval/miniprojekti
 - Sovellus (OKD): https://route-ohjelmistotuotanto-lahiopetus-2026-17.ext.okd-cs-test-0.k8s.cs.helsinki.fi/
