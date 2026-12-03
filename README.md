@@ -1,8 +1,10 @@
 [![CI](https://github.com/hanskval/miniprojekti/actions/workflows/ci.yaml/badge.svg)](https://github.com/hanskval/miniprojekti/actions)
+[![codecov](https://codecov.io/gh/hanskval/miniprojekti/branch/main/graph/badge.svg)](https://app.codecov.io/gh/hanskval/miniprojekti)
 
 - Backlog: https://github.com/users/hanskval/projects/4
 - Sprint 1: https://github.com/users/hanskval/projects/4/views/2
 - CI: https://github.com/hanskval/miniprojekti/actions
+- Testikattavuus: https://app.codecov.io/gh/hanskval/miniprojekti
 - Sovellus (OKD): https://route-ohjelmistotuotanto-lahiopetus-2026-17.ext.okd-cs-test-0.k8s.cs.helsinki.fi/
 - [Pelisäännöt](pelisaannot.md)
 - [Retrospektiivit](retro.md)
@@ -16,4 +18,4 @@ User story on valmis, kun:
 - kaikki toimii OKD:llä
 
 ## Lisenssi
-MIT, katso [LICENSE](LICENSE).
+MIT, katso [LICENSE](LICENSE)
