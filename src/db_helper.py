@@ -63,7 +63,8 @@ def migrate_citations():
         text(
             "INSERT INTO citations_new "
             "(id, type, title, author, year, publisher, journal, volume, issue, "
-            "pages, month, note, booktitle, editor, series, address, organization, school, institution) "
+            "pages, month, note, booktitle, editor, series, address, organization, "
+            "school, institution) "
             "SELECT " + ", ".join(selected_columns) + " FROM citations"
         )
     )

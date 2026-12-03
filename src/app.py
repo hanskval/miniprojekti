@@ -1,5 +1,5 @@
 from flask import Response, redirect, render_template, request, jsonify, flash, abort
-import requests, bibtexparser
+import requests
 from config import app, test_env
 from db_helper import reset_db, init_db_if_needed, miscellaneous
 from repositories import bib, citations
@@ -160,19 +160,19 @@ def doi():
     if request.method == "GET" and not downloading:
         return render_template("doi.html")
 
-    doi = (
+    doi_value = (
         request.args.get("doi") if downloading
         else request.form.get("doi")
     ) or ""
-    doi = doi.strip()
+    doi_value = doi_value.strip()
 
-    if not doi:
+    if not doi_value:
         flash("DOI is required.")
         return redirect("/doi")
 
     try:
         response = requests.get(
-            f"https://doi.org/{doi}",
+            f"https://doi.org/{doi_value}",
             headers={"Accept": "application/x-bibtex"},
             timeout=10,
         )
@@ -194,7 +194,7 @@ def doi():
             headers={"Content-Disposition": 'attachment; filename="citation.bib"'},
         )
 
-    return render_template("doi.html", doi=doi, bibtex_entry=response.text)
+    return render_template("doi.html", doi=doi_value, bibtex_entry=response.text)
 
 # testausta varten oleva reitti
 if test_env:

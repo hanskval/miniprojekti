@@ -85,7 +85,7 @@ After editing a book citation, the new title is shown
 
 Create Book Citation
     Go To  ${HOME_URL}
-    Click  text=Create new citation
+    Click  id=new_citation_button
     Fill Text  css=#book-author     Matti Meikäläinen
     Fill Text  css=#book-title      Ohjelmistotuotanto
     Fill Text  css=#book-year       2026
@@ -94,7 +94,7 @@ Create Book Citation
 
 Create Article Citation
     Go To  ${HOME_URL}
-    Click  text=Create new citation
+    Click  id=new_citation_button
     Click  text=Article citation
     Fill Text  css=#article-author   A Writer
     Fill Text  css=#article-title    An Article
@@ -113,7 +113,7 @@ Table Should Have Headers
     
 Create Inproceedings Citation
     Go To  ${HOME_URL}
-    Click  text=Create new citation
+    Click  id=new_citation_button
     Click  text=Inproceedings citation
     Fill Text  css=#inproceedings-author     A Researcher
     Fill Text  css=#inproceedings-title      A Conference Paper
