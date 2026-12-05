@@ -29,6 +29,13 @@ After adding a book citation, citation table exists and has one citation
     Should Be Equal As Integers  ${rows}  2
     Go To  ${RESET_URL}
 
+A separate page for citations exists
+    Create Article Citation
+    Go To  ${DATA_URL}
+    Get Text  body  *=  A Journal
+    Get Text  body  *=  20-30
+    Go To  ${RESET_URL}
+
 After adding an article citation, its fields are shown when filtered
     Create Article Citation
     Go To  ${DATA_URL}?type=article
