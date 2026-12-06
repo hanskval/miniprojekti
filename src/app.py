@@ -52,6 +52,10 @@ def citation_list():
     citation_type = request.args.get("type") or None
     if citation_type is not None and citation_type not in citations.CITATION_FIELDS:
         abort(400)
+    sort_column = request.args.get("sort") or None
+    sort_direction = request.args.get("direction", "asc")
+    search_query = request.args.get("q", "").strip()
+    search_column = request.args.get("search_by", "title")
 
     entries = (
         citations.get_citations_by_type(citation_type)
@@ -87,11 +91,46 @@ def citation_list():
         ):
             columns.append(optional_field)
 
+    if sort_direction not in {"asc", "desc"}:
+        abort(400)
+    if search_column not in columns:
+        abort(400)
+    if search_query:
+        normalized_query = search_query.casefold()
+        entries = [
+            entry
+            for entry in entries
+            if (value := getattr(entry, search_column)) is not None
+            and normalized_query in str(value).casefold()
+        ]
+    if sort_column is not None:
+        if sort_column not in columns:
+            abort(400)
+        populated_entries = [
+            entry for entry in entries if getattr(entry, sort_column) is not None
+        ]
+        empty_entries = [
+            entry for entry in entries if getattr(entry, sort_column) is None
+        ]
+        populated_entries.sort(
+            key=lambda entry: (
+                getattr(entry, sort_column).casefold()
+                if isinstance(getattr(entry, sort_column), str)
+                else getattr(entry, sort_column)
+            ),
+            reverse=sort_direction == "desc",
+        )
+        entries = [*populated_entries, *empty_entries]
+
     return render_template(
         "citation_list.html",
         citations=entries,
         columns=columns,
         citation_type=citation_type,
+        sort_column=sort_column,
+        sort_direction=sort_direction,
+        search_query=search_query,
+        search_column=search_column,
     )
 
 @app.route("/make_bib/<int:citation_id>")
