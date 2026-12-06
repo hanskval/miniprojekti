@@ -27,6 +27,12 @@ def _citation_from_bibtex(bibtex_entry):
 with app.app_context():
     init_db_if_needed()
 
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("404.html"), 404
+
+
 @app.route("/")
 def index():
     total, types, early = miscellaneous()
@@ -137,7 +143,7 @@ def citation_list():
 def make_bib(citation_id):
     citation = citations.get_citation(citation_id)
     if not citation:
-        return "Citation not found", 404
+        abort(404)
 
     entries = bib.bibfile([citation])
     return Response(
