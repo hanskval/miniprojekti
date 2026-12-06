@@ -1,8 +1,27 @@
-from flask import Response, redirect, render_template, request, jsonify, flash, abort
+import bibtexparser
 import requests
+from flask import Response, redirect, render_template, request, jsonify, flash, abort
 from config import app, test_env
 from db_helper import reset_db, init_db_if_needed, miscellaneous
 from repositories import bib, citations
+
+
+def _citation_from_bibtex(bibtex_entry):
+    parsed_entries = bibtexparser.loads(bibtex_entry).entries
+    if len(parsed_entries) != 1:
+        raise ValueError("The DOI service did not return one citation.")
+
+    entry = parsed_entries[0]
+    citation_type = entry.get("ENTRYTYPE", "").lower()
+    if citation_type not in citations.CITATION_FIELDS:
+        citation_type = "misc"
+
+    citation = {"type": citation_type}
+    for field in citations.get_citation_fields(citation_type):
+        bibtex_field = "number" if field == "issue" else field
+        citation[field] = str(entry.get(bibtex_field, "")).strip()
+
+    return citation
 
 
 with app.app_context():
@@ -194,7 +213,54 @@ def doi():
             headers={"Content-Disposition": 'attachment; filename="citation.bib"'},
         )
 
-    return render_template("doi.html", doi=doi_value, bibtex_entry=response.text)
+    try:
+        citation = _citation_from_bibtex(response.text)
+    except ValueError as exc:
+        flash(f"Could not prepare the citation: {exc}")
+        return render_template(
+            "doi.html",
+            doi=doi_value,
+            bibtex_entry=response.text,
+        )
+
+    return render_template(
+        "doi.html",
+        doi=doi_value,
+        bibtex_entry=response.text,
+        citation=citation,
+        citation_fields=citations.get_citation_fields(citation["type"]),
+        required_fields=(
+            *citations.COMMON_FIELDS,
+            *citations.CITATION_FIELDS[citation["type"]],
+        ),
+    )
+
+
+@app.route("/doi/add", methods=["POST"])
+def add_doi_citation():
+    form_data = request.form.to_dict(flat=True)
+    doi_value = form_data.pop("doi", "").strip()
+    citation_type = form_data.get("type", "").strip().lower()
+
+    try:
+        citations.create_citation(form_data)
+    except ValueError as exc:
+        flash(str(exc))
+        if citation_type not in citations.CITATION_FIELDS:
+            return redirect("/doi")
+        return render_template(
+            "doi.html",
+            doi=doi_value,
+            citation=form_data,
+            citation_fields=citations.get_citation_fields(citation_type),
+            required_fields=(
+                *citations.COMMON_FIELDS,
+                *citations.CITATION_FIELDS[citation_type],
+            ),
+        )
+
+    flash("Citation added to the database.")
+    return redirect("/doi")
 
 # testausta varten oleva reitti
 if test_env:
