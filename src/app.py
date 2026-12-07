@@ -33,6 +33,11 @@ def page_not_found(error):
     return render_template("404.html"), 404
 
 
+@app.context_processor
+def inject_citation_availability():
+    return {"has_citations": bool(citations.get_citations())}
+
+
 @app.route("/")
 def index():
     total, types, early = miscellaneous()
@@ -52,6 +57,15 @@ def make_bibtex():
             mimetype="application/x-bibtex",
             headers={"Content-Disposition": 'attachment; filename="citations.bib"'},
         )
+
+@app.route("/preview_bibtex")
+def preview_bibtex():
+    entries = bib.bibfile(citations.get_citations())
+    return render_template(
+        "bibtex_preview.html",
+        bibtex="\n\n".join(entries) + ("\n" if entries else ""),
+        citation_count=len(entries),
+    )
 
 @app.route("/citation_list")
 def citation_list():
