@@ -10,6 +10,8 @@
 - Sovellus (OKD): https://route-ohjelmistotuotanto-lahiopetus-2026-17.ext.okd-cs-test-0.k8s.cs.helsinki.fi/
 - [Pelisäännöt](pelisaannot.md)
 - [Retrospektiivit](retro.md)
+- [Raportti](https://github.com/hanskval/miniprojekti/blob/main/Raportti.md)
+
 
 ## Definition of Done
 User story on valmis, kun:
