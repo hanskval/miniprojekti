@@ -58,6 +58,7 @@ Create citation button exists
     Go To  ${RESET_URL}
 
 Download all citations button exists
+    Create Book Citation
     Go To  ${DATA_URL}
     Get Element Count  id=download_all_citations_button  ==  1
     Go To  ${RESET_URL}

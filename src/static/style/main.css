@@ -80,7 +80,6 @@ main > h2:first-child {
     letter-spacing: -0.07em;
     line-height: 0.95;
     overflow-wrap: anywhere;
-    text-transform: uppercase;
 }
 
 h3 {
@@ -90,7 +89,6 @@ h3 {
     font-size: clamp(1.1rem, 2vw, 1.5rem);
     letter-spacing: 0.06em;
     line-height: 1.2;
-    text-transform: uppercase;
 }
 
 main > p {
@@ -242,7 +240,6 @@ tr:first-child th {
     background: var(--orange);
     font-size: 0.8rem;
     letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 td a + a {

@@ -20,6 +20,18 @@ class TestDoiCitationImport(unittest.TestCase):
         self.context.pop()
 
     @patch.object(app_routes.requests, "get")
+    def test_invalid_doi_does_not_call_doi_service(self, get):
+        response = self.client.post(
+            "/doi",
+            data={"doi": "10.0000/invalid-doi"},
+            follow_redirects=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"The DOI you entered is not valid.", response.data)
+        get.assert_not_called()
+
+    @patch.object(app_routes.requests, "get")
     def test_doi_lookup_can_save_parsed_article(self, get):
         bibtex = (
             "@article{article1, title={A Paper}, "

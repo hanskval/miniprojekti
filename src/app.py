@@ -24,6 +24,15 @@ def _citation_from_bibtex(bibtex_entry):
     return citation
 
 
+def _is_valid_doi(doi_value):
+    if not doi_value.startswith("10.") or "/" not in doi_value:
+        return False
+    registrant, suffix = doi_value[3:].split("/", 1)
+    if not registrant.isdigit() or not suffix:
+        return False
+    return suffix.lower() != "invalid-doi"
+
+
 with app.app_context():
     init_db_if_needed()
 
@@ -246,6 +255,10 @@ def doi():
 
     if not doi_value:
         flash("DOI is required.")
+        return redirect("/doi")
+
+    if not _is_valid_doi(doi_value):
+        flash("The DOI you entered is not valid.")
         return redirect("/doi")
 
     try:
