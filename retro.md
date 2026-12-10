@@ -135,3 +135,72 @@ joka vaikeutti asioita koska yhdellä ryhmäläisistä oli samaan aikaan hätät
 - Sofia and Juju - kaikki 11 viite lisäystä
 - Isabella - viitausten poisto ja backlogin korjaus
 - Michael - DOI ja muita ominaisuuksia
+
+
+# Retrospektiivi - sprint 3
+
+## Keskustelussa esiin tulleita ideoita
+
+* **Haku ja suodatus ominaisuuden mukaan** (Michael)
+* **DOI suoraan hausta tietokantaan**, ei pelkästään latauksena (Michael)
+* **Päivämäärä ja aika / datetime** (Valtteri, jos ehtii)
+* **Ulkoasu ja CSS** (Juju ja Sofia?)
+* **Uuden viitteen lisäys:** ei ohjaa etusivulle (FrontPage), vaan näyttää viestin, että viite on lisätty listalle (Michael)
+* **User storyjen testaus backlogissa**
+* **Projektikokemus:** millainen kokemus projektista on tähän mennessä ollut?
+* **Robot-testit:** jokaiselle funktiolle/taskille oma robot-testi (Valtteri katsoo, onko lisää tehtävää, ja Isbe tekee, jos on)
+* **Projektin backlog:** pitäisikö backlogin olla syvällisempi/yksityiskohtaisempi?
+
+
+### Glad
+* Hommat etenevät hyvin.
+* Projekti on hyvässä jamassa.
+* Jos nykytila pitäisi esitellä loppudemossa ja kaikki menisi pieleen, se olisi jo melkein ok.
+* GitHub toimi tällä kertaa hyvin (ainakin osalla).
+
+### Sad / Mad
+* Discord-bännit.
+* Tunne siitä, ettei ole tullut tehtyä tarpeeksi / kontribuutio tuntuu vähäiseltä.
+* Vahingossa pushattu suoraan main-haaraan.
+
+
+
+## Kolme konkreettista parannuskohdetta
+
+* Suojataan main-haara GitHubissa: sovitaan pelisäännöistä, jotta kukaan ei voi enää vahingossa pushata suoraan mainiin
+* Parannetaan backlogin rakennetta ja tehtävänjakoa: Pilkotaan user storyt tarkemmiksi ja syvällisemmiksi taskeiksi
+* Luodaan uusi keskustelukavana Telegramiin
+
+
+*Same in English*
+
+## Points raised during the discussion
+
+* **Search and filtering by attribute** (Michael)
+* **Adding a reference to the database directly via search** (using a DOI), rather than just as a file download (Michael)
+* **Date and time / datetime** (Valtteri, if there is enough time)
+* **Layout and CSS** (Juju and Sofia?)
+* **Adding a new reference:** instead of redirecting to the front page, display a message confirming that the reference has been added to the list (Michael)
+* **Testing user stories in the backlog**
+* **Project experience:** how has the experience of working on the project been so far?
+* **Robot tests:** a dedicated Robot test for every function/task (Valtteri will check if there is more work to be done; Isbe will handle it if so)
+* **Project backlog:** should the backlog be more in-depth/detailed?
+
+
+### Glad
+* Things are progressing well.
+* The project is in good shape.
+* Even if we had to present the current state at the final demo and everything went wrong, it would still be almost okay.
+* GitHub worked well this time (at least for some).
+
+### Sad / Mad
+* Discord bans.
+* A feeling that not enough has been done / that one's contribution feels minimal.
+* Accidentally pushing directly to the `main` branch.
+
+
+## Three concrete areas for improvement
+
+* Protect the `main` branch on GitHub: ensure that no one can accidentally push directly to `main`
+* Improve backlog structure and task distribution: Break down user stories into more detailed and granular tasks
+* Create new Telegram channel
