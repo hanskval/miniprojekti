@@ -174,16 +174,10 @@ def make_bib(citation_id):
             mimetype="application/x-bibtex",
             headers={"Content-Disposition": 'attachment; filename="citations.bib"'},
         )
-    ## if not citation:
-    ##    return "Citation not found", 404
-    ## return render_template("citation.html", citation=citation)
 
 @app.route("/new_citation")
 def new():
-    return render_template(
-        "new_citation.html",
-        # columns=citations.get_column_metadata(),
-    )
+    return render_template("new_citation.html")
 
 @app.route("/create_citation", methods=["POST"])
 def create_citation():

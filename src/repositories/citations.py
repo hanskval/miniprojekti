@@ -136,12 +136,6 @@ def create_citation(data):
     db.session.commit()
 
 
-def remove_book_citation(citation_id):
-    sql = text("DELETE FROM citations WHERE id = ?")
-    db.session.execute(sql, [citation_id])
-    db.session.commit()
-
-
 def create_book_citation(citation_type, author, title, year, publisher):
     create_citation({
         "type": citation_type,

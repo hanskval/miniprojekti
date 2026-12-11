@@ -30,7 +30,7 @@ Sort By Type
     Click  css=#citation_list th a >> text=Type
 
 Add Citations Of Three Types
-    Reset Todos
+    Reset Database
     Add Book Citation
     Add Master's Thesis Citation
     Add Article Citation

@@ -2,7 +2,7 @@
 Resource  resource.robot
 Suite Setup      Open And Configure Browser
 Suite Teardown   Close Browser
-Test Setup       Reset Todos
+Test Setup       Reset Database
 
 *** Test Cases ***
 Searching by title shows only matching citations
