@@ -96,7 +96,7 @@ class TestDoiCitationImport(unittest.TestCase):
         self.assertEqual(citations.get_citations(), [])
 
     def test_inproceedings_bibtex_maps_booktitle(self):
-        citation = app_routes._citation_from_bibtex(
+        citation = app_routes._citation_from_bibtex(    # pylint: disable=protected-access
             "@inproceedings{paper, title={A Paper}, author={A Writer}, "
             "year={2024}, booktitle={Proceedings of ACM}}"
         )
