@@ -1,44 +1,286 @@
-table {
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 100%;
+:root {
+    color-scheme: light;
+    --paper: #e9e7e4;
+    --ink: #111111;
+    --orange: #ff5b12;
+    --line: #77736f;
+    --field: #f7f6f3;
+    font-family: "DejaVu Sans Mono", "Lucida Console", Monaco, monospace;
+    color: var(--ink);
+    background: var(--paper);
 }
 
-td, th {
-    border: 1px solid #dddddd;
-    text-align: left;
-    padding: 8px;
+* {
+    box-sizing: border-box;
 }
 
-tr:nth-child(even) {
-    background-color: #dddddd;
+body {
+    margin: 0;
+    line-height: 1.5;
 }
 
-#citation_list caption {
-    caption-side: top;
-    text-align: left;
-    font-weight: bold;
-    margin-bottom: 10px;
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
 }
 
 .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    background: white;
-    border-bottom: 1px solid #dddddd;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding: 1rem clamp(1.25rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
 }
 
 .topbar a {
-    color: #222222;
+    padding: 0.45rem 0;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
     text-decoration: none;
+    text-transform: uppercase;
 }
 
 .topbar a:hover,
 .topbar a:focus-visible {
     text-decoration: underline;
+}
+
+.topbar a:first-child {
+    margin-right: auto;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+}
+
+main {
+    width: min(100% - 2.5rem, 90rem);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 5rem) 0 5rem;
+}
+
+main > h1:first-child,
+main > h2:first-child {
+    margin: 0 0 2rem;
+    padding: 0 0 1.5rem;
+    border-bottom: 1px solid var(--ink);
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+    font-weight: 900;
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+    overflow-wrap: anywhere;
+}
+
+h3 {
+    margin: 3rem 0 1rem;
+    padding: 0.7rem 1rem;
+    background: var(--orange);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+}
+
+main > p {
+    max-width: 70ch;
+}
+
+main > ul {
+    padding-left: 1.5rem;
+}
+
+main > nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+}
+
+main > nav a {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--ink);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+main > nav a:hover,
+main > nav a[aria-current="page"] {
+    background: var(--orange);
+}
+
+form {
+    margin: 1.5rem 0;
+}
+
+form p {
+    margin: 0 0 1rem;
+}
+
+label {
+    display: inline-block;
+    margin: 0 0.5rem 0.35rem 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+input:not([type="hidden"]),
+select,
+textarea,
+button {
+    min-height: 2.75rem;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    font: inherit;
+}
+
+input:not([type="hidden"]),
+select,
+textarea {
+    max-width: 100%;
+    padding: 0.65rem 0.75rem;
+    color: var(--ink);
+    background: var(--field);
+}
+
+button {
+    padding: 0.65rem 1.25rem;
+    color: var(--ink);
+    background: var(--orange);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+button:hover {
+    color: var(--field);
+    background: var(--ink);
+}
+
+details {
+    border-top: 1px solid var(--ink);
+}
+
+details:last-of-type {
+    border-bottom: 1px solid var(--ink);
+}
+
+summary {
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+summary:hover,
+details[open] > summary {
+    background: var(--orange);
+}
+
+details form {
+    max-width: 48rem;
+    padding: 0 1rem 1rem;
+}
+
+details form label,
+form p label {
+    display: block;
+}
+
+details form input:not([type="hidden"]),
+form p input:not([type="hidden"]) {
+    width: min(100%, 38rem);
+}
+
+table {
+    display: block;
+    width: 100%;
+    margin: 2rem 0;
+    border-collapse: collapse;
+    overflow-x: auto;
+}
+
+table tbody {
+    display: table;
+    width: 100%;
+}
+
+th,
+td {
+    min-width: 7rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+tr:first-child th {
+    border-bottom-color: var(--ink);
+    background: var(--orange);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+}
+
+td a + a {
+    margin-left: 0.75rem;
+}
+
+#citation_list caption {
+    padding: 0 0 1rem;
+    caption-side: top;
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+pre {
+    max-width: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--ink);
+    background: var(--field);
+    overflow: auto;
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        gap: 0.25rem 1rem;
+    }
+
+    .topbar a:first-child {
+        flex-basis: 100%;
+    }
+
+    main {
+        width: calc(100% - 2rem);
+    }
+
+    main > h1:first-child,
+    main > h2:first-child {
+        font-size: clamp(2.25rem, 11vw, 4rem);
+    }
+
+    form > input:not([type="hidden"]),
+    form > select {
+        margin-bottom: 0.75rem;
+    }
 }

@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+BibTeX preview
+{% endblock %}
+
+{% block body %}
+<h1>Bibliography preview</h1>
+<p>{{ citation_count }} reference{% if citation_count != 1 %}s{% endif %}</p>
+{% if citation_count > 0 %}
+<p>
+  <a href="{{ url_for('make_bibtex') }}" id="download_bibtex_preview_button">
+    Download bibliography (.bib)
+  </a>
+</p>
+{% else %}
+<p>No citations available to download.</p>
+{% endif %}
+<pre id="bibtex-preview"><code>{{ bibtex }}</code></pre>
+<p><a href="{{ url_for('citation_list') }}">Citation list</a></p>
+{% endblock %}

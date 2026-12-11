@@ -22,10 +22,30 @@ body %}
   </p>
 </form>
 
-{% if bibtex_entry is defined %}
+{% if doi is defined %}
   <h3>BibTeX</h3>
   <p><a href="{{ url_for('doi', download='bibtex', doi=doi) }}">Download entry</a></p>
-  
+
+  {% if citation is defined %}
+  <h3>Add to citation database</h3>
+  <form action="{{ url_for('add_doi_citation') }}" method="post">
+    <input type="hidden" name="doi" value="{{ doi }}">
+    <input type="hidden" name="type" value="{{ citation.type }}">
+    {% for field in citation_fields %}
+    <p>
+      <label for="citation-{{ field }}">{{ field|title }}:</label>
+      <input
+        type="text"
+        name="{{ field }}"
+        id="citation-{{ field }}"
+        value="{{ citation.get(field, '') }}"
+        {% if field in required_fields %}required{% endif %}
+      >
+    </p>
+    {% endfor %}
+    <button type="submit">Add citation</button>
+  </form>
+  {% endif %}
 {% endif %}
 
 

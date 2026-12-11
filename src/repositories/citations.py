@@ -42,6 +42,39 @@ PROCEEDINGS_OPTIONAL_FIELDS = (
 )
 
 
+def _optional_fields_for_type(citation_type):
+    optional_fields = OPTIONAL_FIELDS
+    if citation_type in ("inproceedings", "conference"):
+        optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "proceedings":
+        optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type in ("mastersthesis", "phdthesis"):
+        optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "techreport":
+        optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
+    elif citation_type == "booklet":
+        optional_fields = ("address", *OPTIONAL_FIELDS)
+    elif citation_type == "inbook":
+        optional_fields = (*INBOOK_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "incollection":
+        optional_fields = (*INCOLLECTION_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
+    elif citation_type == "manual":
+        optional_fields = ("organization", "address", *OPTIONAL_FIELDS)
+    elif citation_type == "unpublished":
+        optional_fields = ("month",)
+    elif citation_type == "misc":
+        optional_fields = MISC_OPTIONAL_FIELDS
+    return optional_fields
+
+
+def get_citation_fields(citation_type):
+    return (
+        *COMMON_FIELDS,
+        *CITATION_FIELDS[citation_type],
+        *_optional_fields_for_type(citation_type),
+    )
+
+
 def get_column_metadata():
     rows = db.session.execute(text("PRAGMA table_info(citations)")).fetchall()
     return [
@@ -68,28 +101,8 @@ def create_citation(data):
             "mastersthesis, phdthesis, techreport, unpublished or misc."
         )
 
-    optional_fields = OPTIONAL_FIELDS
-    if citation_type in ("inproceedings", "conference"):
-        optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "proceedings":
-        optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type in ("mastersthesis", "phdthesis"):
-        optional_fields = ("address", *OPTIONAL_FIELDS)
-    elif citation_type == "techreport":
-        optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
-    elif citation_type == "booklet":
-        optional_fields = ("address", *OPTIONAL_FIELDS)
-    elif citation_type == "inbook":
-        optional_fields = (*INBOOK_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "incollection":
-        optional_fields = (*INCOLLECTION_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "manual":
-        optional_fields = ("organization", "address", *OPTIONAL_FIELDS)
-    elif citation_type == "unpublished":
-        optional_fields = ("month",)
-    elif citation_type == "misc":
-        optional_fields = MISC_OPTIONAL_FIELDS
-    fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
+    optional_fields = _optional_fields_for_type(citation_type)
+    fields = get_citation_fields(citation_type)
     unexpected_fields = {
         name for name, value in data.items()
         if name not in {"type", *fields} and str(value).strip()
@@ -186,28 +199,8 @@ def update_citation(citation_id, data):
             "mastersthesis, phdthesis, techreport, unpublished or misc."
         )
 
-    optional_fields = OPTIONAL_FIELDS
-    if citation_type in ("inproceedings", "conference"):
-        optional_fields = (*INPROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "proceedings":
-        optional_fields = (*PROCEEDINGS_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type in ("mastersthesis", "phdthesis"):
-        optional_fields = ("address", *OPTIONAL_FIELDS)
-    elif citation_type == "techreport":
-        optional_fields = ("issue", "address", *OPTIONAL_FIELDS)
-    elif citation_type == "booklet":
-        optional_fields = ("address", *OPTIONAL_FIELDS)
-    elif citation_type == "inbook":
-        optional_fields = (*INBOOK_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "incollection":
-        optional_fields = (*INCOLLECTION_OPTIONAL_FIELDS, *OPTIONAL_FIELDS)
-    elif citation_type == "manual":
-        optional_fields = ("organization", "address", *OPTIONAL_FIELDS)
-    elif citation_type == "unpublished":
-        optional_fields = ("month",)
-    elif citation_type == "misc":
-        optional_fields = MISC_OPTIONAL_FIELDS
-    fields = (*COMMON_FIELDS, *CITATION_FIELDS[citation_type], *optional_fields)
+    optional_fields = _optional_fields_for_type(citation_type)
+    fields = get_citation_fields(citation_type)
     unexpected_fields = {
         name for name, value in data.items()
         if name not in {"type", *fields} and str(value).strip()

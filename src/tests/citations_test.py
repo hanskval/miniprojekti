@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import patch
+import app as app_routes
 from config import app
 from db_helper import setup_db
 from repositories import citations
@@ -173,6 +174,69 @@ class TestEveryCitationType(DatabaseTestCase):
                 citation_id = citations.get_citations()[-1].id
                 citations.update_citation(citation_id, citation_of_type(citation_type, "New"))
                 self.assertEqual(citations.get_citation(citation_id).title, "New")
+
+
+class TestBibliography(DatabaseTestCase):
+    def setUp(self):
+        super().setUp()
+        self.client = app_routes.app.test_client()
+
+    def test_download_link_is_hidden_when_there_are_no_citations(self):
+        response = self.client.get("/citation_list")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(b'id="download_all_citations_button"', response.data)
+
+    def test_download_link_is_shown_when_a_citation_exists(self):
+        citations.create_citation(BOOK)
+
+        response = self.client.get("/citation_list")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'id="download_all_citations_button"', response.data)
+
+    def test_preview_hides_download_link_when_there_are_no_citations(self):
+        response = self.client.get("/preview_bibtex")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(b'id="download_bibtex_preview_button"', response.data)
+        self.assertIn(b"No citations available to download.", response.data)
+
+    def test_preview_contains_every_reference_and_download_link(self):
+        citations.create_citation(BOOK)
+        citations.create_citation({
+            "type": "article",
+            "title": "Testing & Quality",
+            "author": "Maija Student",
+            "year": "2026",
+            "journal": "Journal of Tests",
+            "volume": "1",
+            "issue": "2",
+            "pages": "3-4",
+        })
+
+        response = self.client.get("/preview_bibtex")
+        content = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("2 references", content)
+        self.assertIn("Clean Code", content)
+        self.assertIn(r"Testing \&amp; Quality", content)
+        self.assertIn('id="download_bibtex_preview_button"', content)
+        self.assertNotIn("No citations available to download.", content)
+
+    def test_download_all_still_returns_bibtex_attachment(self):
+        citations.create_citation(BOOK)
+
+        response = self.client.get("/make_bibtex")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "application/x-bibtex")
+        self.assertIn(
+            'attachment; filename="citations.bib"',
+            response.headers["Content-Disposition"],
+        )
+        self.assertIn("title = {Clean Code}", response.get_data(as_text=True))
 
 
 class TestUpdateErrors(DatabaseTestCase):

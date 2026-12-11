@@ -18,7 +18,10 @@
     <a href="/citation_list">Citations</a>
     <a href="/new_citation" id="new_citation_button">New citation</a>
     <a href="/doi">Find by DOI</a>
+    <a href="{{ url_for('preview_bibtex') }}" id="preview_all_citations_button">Preview all BibTeX</a>
+    {% if has_citations %}
     <a href="{{ url_for('make_bibtex') }}" id="download_all_citations_button">Download all BibTeX</a>
+    {% endif %}
   </nav>
   <main>{% block body %}{% endblock %}</main>
   </body>

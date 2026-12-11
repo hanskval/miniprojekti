@@ -2,6 +2,7 @@
 body %}
 
 <h2>Citation list</h2>
+<p><a href="{{ url_for('preview_bibtex') }}">Preview bibliography</a></p>
 
 {% with messages = get_flashed_messages() %}
   {% if messages %}
@@ -46,11 +47,43 @@ body %}
        {% if citation_type == "misc" %}aria-current="page"{% endif %}>Miscellaneous</a>
 </nav>
 
+<form action="{{ url_for('citation_list') }}" method="get">
+    {% if citation_type %}
+    <input type="hidden" name="type" value="{{ citation_type }}">
+    {% endif %}
+    {% if sort_column %}
+    <input type="hidden" name="sort" value="{{ sort_column }}">
+    {% endif %}
+    <input type="hidden" name="direction" value="{{ sort_direction }}">
+    <label for="citation-search">Search citations:</label>
+    <input type="search" id="citation-search" name="q" value="{{ search_query }}">
+    <label for="citation-search-column">in</label>
+    <select id="citation-search-column" name="search_by">
+        {% for name in columns %}
+        <option value="{{ name }}" {% if search_column == name %}selected{% endif %}>
+            {{ name|title }}
+        </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Search</button>
+    {% if search_query %}
+    <a href="{{ url_for('citation_list', type=citation_type, sort=sort_column, direction=sort_direction) }}">Clear</a>
+    {% endif %}
+</form>
+
 <table id="citation_list">
-    <caption>Click the citation title to download a citation in BibTeX format separately.</caption>
+    <p>Click the citation title to download a citation in BibTeX format separately.</p>
     <tr>
         {% for name in columns %}
-        <th>{{ name|title }}</th>
+        {% set next_direction = "desc" if sort_column == name and sort_direction == "asc" else "asc" %}
+        <th {% if sort_column == name %}aria-sort="{{ 'ascending' if sort_direction == 'asc' else 'descending' }}"{% endif %}>
+            <a href="{{ url_for('citation_list', type=citation_type, sort=name, direction=next_direction, q=search_query, search_by=search_column) }}">
+                {{ name|title }}
+                {% if sort_column == name %}
+                <span aria-hidden="true">{% if sort_direction == "asc" %}&#9650;{% else %}&#9660;{% endif %}</span>
+                {% endif %}
+            </a>
+        </th>
         {% endfor %}
         <th>Actions</th>
     </tr>
